@@ -29,7 +29,49 @@
 
     @media screen and (min-width: 1420px) and (max-width: 1484px) {
       /* Iris */
+      body {
+        background-color: #13163b;
+        transition: background-color 1.5s ease;
+      }
+
+      #div2, #div3, #div4, #div5 {
+        position: absolute;
+        width: 128px;
+        height: 128px;
+        left: calc(50vw - 64px);
+        top: calc(50vh - 64px);
+        border-radius: 50%;
+        background-color: #0a24ff;
+        animation: iris-open 1.5s ease-out forwards,
+                   iris-spin 6s linear 1.5s infinite;
+      }
+
+      #div2 { --angle: 0deg; }
+      #div4 { --angle: 90deg; }
+      #div3 { --angle: 180deg; }
+      #div5 { --angle: 270deg; }
+
+      @keyframes iris-open {
+        from {
+          transform: rotate(var(--angle)) translateY(-64px);
+          background-color: #fa58a7;
+        }
+        to {
+          transform: rotate(var(--angle)) translateY(-170px);
+          background-color: #0a24ff;
+        }
+      }
+
+      @keyframes iris-spin {
+        from {
+          transform: rotate(var(--angle)) translateY(-170px);
+        }
+        to {
+          transform: rotate(calc(var(--angle) + 360deg)) translateY(-170px);
+        }
+      }
     }
+    
 
     @media screen and (min-width: 1355px) and (max-width: 1419px) {
       /* Helen */
