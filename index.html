@@ -25,6 +25,113 @@
   <style>
     @media screen and (min-width: 1485px) {
       /* Amber */
+      body {
+        background-color: #ffd6ea;
+        transition: background-color 1.5s ease;
+      }
+
+      #div2, #div3, #div4, #div5 {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      left: calc(50vw - 64px);
+      top: calc(50vh - 64px);
+      border-radius: 50%;
+      background-color: #0a24ff;
+      }
+
+      #div2 {transform: rotate(0deg) translateY(-170px);
+      animation: recolor 4s step-end 2s forwards,
+      spin-in 2s cubic-bezier(.33, 0, .67, .67) forwards,
+      spin 4s linear 2s infinite,
+      vanish 2s ease-in 6s forwards;}
+
+      #div4 {transform: rotate(90deg) translateY(-170px);
+      animation: merge-right 4s linear 2s forwards,
+      recolor 4s step-end 2s forwards,
+      spin-in 2s cubic-bezier(.33, 0, .67, .67) forwards,
+      spin 4s linear 2s infinite,
+      vanish 2s ease-in 6s forwards;}
+
+      #div3 {transform: rotate(180deg) translateY(-170px);
+      animation: merge-bottom 4s linear 2s forwards,
+      recolor 4s step-end 2s forwards,
+      spin-in 2s cubic-bezier(.33, 0, .67, .67) forwards,
+      spin 4s linear 2s infinite,
+      vanish 2s ease-in 6s forwards;}
+
+      #div5 {transform: rotate(270deg) translateY(-170px);
+      animation: merge-left 4s linear 2s forwards,
+      recolor 4s step-end 2s forwards,
+      spin-in 2s cubic-bezier(.33, 0, .67, .67) forwards,
+      spin 4s linear 2s infinite,
+      vanish 2s ease-in 6s forwards;}
+
+      @keyframes spin-in {
+        from {rotate: 0deg;}
+        to   {rotate: 180deg;}
+      }
+
+      @keyframes spin {
+        from {rotate: 180deg;}
+        to   {rotate: 540deg;}
+      }
+
+      @keyframes merge-right {
+        0%, 25% {transform: rotate(90deg) translateY(-170px);}
+        50% {transform: rotate(180deg) translateY(-170px);}
+        75% {transform: rotate(270deg) translateY(-170px);}
+        100% {transform: rotate(360deg) translateY(-170px);}
+      }
+
+      @keyframes merge-bottom {
+        0%, 50% { transform: rotate(180deg) translateY(-170px);}
+        75%     { transform: rotate(270deg) translateY(-170px);}
+        100%    { transform: rotate(360deg) translateY(-170px);}
+      }
+
+      @keyframes merge-left {
+        0%, 75% { transform: rotate(270deg) translateY(-170px);}
+        100%    { transform: rotate(360deg) translateY(-170px);}
+      }
+
+      @keyframes recolor {
+        0%   { background-color: #0a24ff;}
+        50%  { background-color: #4d63f0;}
+        75%  { background-color: #7d8ce0;}
+        100% { background-color: #a9b3d9;}
+      }
+
+      @keyframes vanish {
+        from { transform: rotate(360deg)  translateY(-170px); scale: 1; }
+        to   { transform: rotate(1440deg) translateY(-170px); scale: 0; }
+      }
+
+      #div6, #div7, #div8, #div9, #div10, #div11, #div12, #div13, #div14, #div15 {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: 150vmax;
+        height: 150vmax;
+        border-radius: 50%;
+        box-shadow: 0 0 0 150vmax var(--wipe);
+        animation: wipe 0.8s ease-in-out calc(7.5s + var(--i) * 0.25s) both;
+      }
+      
+      #div6  { --i: 0; --wipe: #13163b; }             /* Iris */
+      #div7  { --i: 1; --wipe: #3f22ec; }             /* Helen */
+      #div8  { --i: 2; --wipe: #000000; }             /* Sherry / Anushka / Eva */
+      #div9  { --i: 3; --wipe: #82afdf; }             /* Yolizbeth */
+      #div10 { --i: 4; --wipe: #120b47; }             /* Karis */
+      #div11 { --i: 5; --wipe: rgb(64, 64, 246); }    /* Juan */
+      #div12 { --i: 6; --wipe: rgb(117, 214, 182); }  /* Hailey */
+      #div13 { --i: 7; --wipe: red; }                 /* Jaclyn */
+      #div14 { --i: 8; --wipe: #000000; }             /* black – Minkyoung's circle */
+      #div15 { --i: 9; --wipe: #ffffff; --end: 10vw; } /* Minkyoung's white */
+
+      @keyframes wipe {
+        to { width: var(--end, 0px); height: var(--end, 0px); }
     }
 
     @media screen and (min-width: 1420px) and (max-width: 1484px) {
